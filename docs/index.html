@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>templates Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/templates - V8 module</h1>
+      <p class="intro">Templates is a tiny helper for reusing short text snippets across workflows. It focuses on simple {name}-style placeholders so you can keep content readable and easy to update.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/templates - V8 module</h1>
+<p>Templates is a tiny helper for reusing short text snippets across workflows. It focuses on simple <code>{name}</code>-style placeholders so you can keep content readable and easy to update.</p>
+<p>It can also persist templates between runs, which is handy for small libraries of prompts or messages. Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<p>Exports</p>
+<ul>
+<li><code>save(name, content, opts)</code> -&gt; <code>Promise&lt;path&gt;</code></li>
+<li><code>load(name, params?, opts?)</code> -&gt; <code>Promise&lt;{ text, path }&gt;</code></li>
+<li><code>render(content, params?)</code> -&gt; <code>string</code></li>
+</ul>
+<p>Usage</p>
+<ul>
+<li><code>render</code> replaces <code>{key}</code> placeholders with values from <code>params</code>; unresolved placeholders remain as <code>{key}</code>.</li>
+<li><code>save</code> stores plain text under <code>&lt;name&gt;.txt</code> and returns the stored path.</li>
+<li><code>load</code> reads <code>&lt;name&gt;.txt</code>, applies <code>render</code>, and returns <code>{ text, path }</code>.</li>
+</ul>
+<p>Configuration</p>
+<ul>
+<li>No required or optional env keys in <code>env.json</code>.</li>
+</ul>
+<p>Examples</p>
+<pre class="code"><code>
+const templates = require(&#x27;templates@latest&#x27;);
+
+const text = templates.render(&#x27;Hello {name}&#x27;, { name: &#x27;Ada&#x27; });
+</code></pre>
+<pre class="code"><code>
+const templates = require(&#x27;templates@latest&#x27;);
+
+await templates.save(&#x27;welcome&#x27;, &#x27;Hi {name}!&#x27;);
+const { text } = await templates.load(&#x27;welcome&#x27;, { name: &#x27;Sam&#x27; });
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

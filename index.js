@@ -4,8 +4,8 @@
   //   save(name, content) -> persist template text
   //   load(name, params?) -> text with {vars} substituted
   //   render(content, params?) -> substitute without persistence
-  const b64 = require('b64@1.0.0');
-  const log = require('log@1.0.0').create('templates');
+  const b64 = require('b64@latest');
+  const log = require('log@latest').create('templates');
 
   function render(content, params = {}) {
     if (!content) return '';

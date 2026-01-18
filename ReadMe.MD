@@ -1,27 +1,34 @@
-# @instago/templates
+# module/templates - V8 module
 
-Simple text/HTML templating with `{var}` placeholders and optional storage persistence. Load inline content or files, replace placeholders, and reuse defaults across runs.
+Templates is a tiny helper for reusing short text snippets across workflows. It focuses on simple `{name}`-style placeholders so you can keep content readable and easy to update.
 
-- Version: 1.0.0
-- Entry: index.js
-- Exports: `{ render }`
-- Dependencies: `b64@1.0.0`, `sys.storage.get` (for reading/writing templates)
+It can also persist templates between runs, which is handy for small libraries of prompts or messages. Learn more at https://instago.ai.
 
-## API
-- `render(spec)` – returns `{ subject?, text?, html?, from? }` after replacing placeholders with `spec.vars`.
-  - Supports inline `subject/text/html/from` or `name`/paths; can persist defaults to storage.
+## Technical reference
 
-## Example
+Exports
+- `save(name, content, opts)` -> `Promise<path>`
+- `load(name, params?, opts?)` -> `Promise<{ text, path }>`
+- `render(content, params?)` -> `string`
+
+Usage
+- `render` replaces `{key}` placeholders with values from `params`; unresolved placeholders remain as `{key}`.
+- `save` stores plain text under `<name>.txt` and returns the stored path.
+- `load` reads `<name>.txt`, applies `render`, and returns `{ text, path }`.
+
+Configuration
+- No required or optional env keys in `env.json`.
+
+Examples
 ```js
-const templates = require('templates@1.0.0');
+const templates = require('templates@latest');
 
-const rendered = await templates.render({
-  name: 'welcome',          // reads welcome.txt if present
-  vars: { user: { name: 'Jane' } },
-  defaults: { text: 'Hello {user.name}' }
-});
+const text = templates.render('Hello {name}', { name: 'Ada' });
 ```
 
-## Notes
-- Placeholders use dot paths (e.g., `{user.name}`); unresolved placeholders remain unchanged.
-- Requires module storage when reading/writing template files; pass `workflow: true` to opt out.
+```js
+const templates = require('templates@latest');
+
+await templates.save('welcome', 'Hi {name}!');
+const { text } = await templates.load('welcome', { name: 'Sam' });
+```
